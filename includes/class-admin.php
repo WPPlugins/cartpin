@@ -100,6 +100,7 @@ class Admin {
 			return;
 		}
 		wp_enqueue_style( 'wp-color-picker' );
+		add_thickbox(); // "More details" on the More plugins tab opens WordPress's own plugin window.
 		wp_enqueue_style( 'satcbar-admin', SATCBAR_URL . 'assets/css/admin.css', array(), SATCBAR_VERSION );
 		wp_enqueue_script( 'satcbar-admin', SATCBAR_URL . 'assets/js/admin.js', array( 'jquery', 'wp-color-picker' ), SATCBAR_VERSION, array( 'in_footer' => true ) );
 		wp_add_inline_script(
@@ -140,7 +141,11 @@ class Admin {
 		 *
 		 * @param array $tabs ID => label.
 		 */
-		return apply_filters( 'satcbar_admin_tabs', $tabs );
+		$tabs = apply_filters( 'satcbar_admin_tabs', $tabs );
+
+		// Always last: our other free plugins.
+		$tabs['more'] = __( 'More plugins', 'cartpin' );
+		return $tabs;
 	}
 
 	/**
@@ -438,6 +443,16 @@ class Admin {
 		self::card_start( __( 'When deleting the plugin', 'cartpin' ) );
 		self::toggle( 'delete_data', __( 'Remove settings', 'cartpin' ), $s['delete_data'], __( 'Delete this plugin\'s settings when the plugin is deleted.', 'cartpin' ) );
 		self::card_end();
+	}
+
+	/**
+	 * More plugins tab.
+	 *
+	 * @param array $s Settings.
+	 */
+	private static function tab_more( array $s ) {
+		unset( $s );
+		More_Plugins::render();
 	}
 
 	/**

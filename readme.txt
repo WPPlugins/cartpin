@@ -4,7 +4,7 @@ Tags: sticky add to cart, woocommerce, add to cart button, sticky bar, mobile
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -93,6 +93,9 @@ No. The plugin does not track visitors and does not connect to any outside servi
 5. Settings with live preview.
 
 == Changelog ==
+
+= 1.0.1 =
+* New: a "More plugins" tab on the settings page with our other free plugins. Install them in one click with WordPress's own installer.
 
 = 1.0.0 =
 * First release.
