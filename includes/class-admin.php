@@ -157,8 +157,8 @@ class Admin {
 		}
 		check_admin_referer( 'satcbar_save' );
 
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Cleaned in Settings::sanitize().
-		$input = isset( $_POST['satcbar'] ) && is_array( $_POST['satcbar'] ) ? wp_unslash( $_POST['satcbar'] ) : array();
+		// Cleaned here, then checked field by field in Settings::sanitize().
+		$input = isset( $_POST['satcbar'] ) && is_array( $_POST['satcbar'] ) ? map_deep( wp_unslash( $_POST['satcbar'] ), 'sanitize_text_field' ) : array();
 		Settings::save( $input );
 
 		/**
@@ -440,6 +440,8 @@ class Admin {
 		echo '</p><p class="satcbar-card__text"><a href="https://wordpress.org/support/plugin/cartpin/reviews/#new-post" target="_blank" rel="noopener">' . esc_html__( 'Like the plugin? Please leave a review.', 'cartpin' ) . '</a></p>';
 		self::card_end();
 
+		More_Plugins::hire_box();
+
 		self::card_start( __( 'When deleting the plugin', 'cartpin' ) );
 		self::toggle( 'delete_data', __( 'Remove settings', 'cartpin' ), $s['delete_data'], __( 'Delete this plugin\'s settings when the plugin is deleted.', 'cartpin' ) );
 		self::card_end();
@@ -507,6 +509,17 @@ class Admin {
 	}
 
 	/**
+	 * Prints HTML attributes, each one escaped.
+	 *
+	 * @param array $attrs Name => value.
+	 */
+	public static function print_attrs( array $attrs ) {
+		foreach ( $attrs as $name => $value ) {
+			echo ' ' . esc_attr( $name ) . '="' . esc_attr( (string) $value ) . '"';
+		}
+	}
+
+	/**
 	 * Name attribute for a setting.
 	 *
 	 * @param string $key   Setting key.
@@ -525,7 +538,9 @@ class Admin {
 	 * @param array  $attrs Extra attributes.
 	 */
 	public static function card_start( $title, $text = '', array $attrs = array() ) {
-		echo '<div class="satcbar-card"' . self::attrs( $attrs ) . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attrs() escapes.
+		echo '<div class="satcbar-card"';
+		self::print_attrs( $attrs );
+		echo '>';
 		echo '<h2 class="satcbar-card__title">' . esc_html( $title ) . '</h2>';
 		if ( $text ) {
 			echo '<p class="satcbar-card__text">' . esc_html( $text ) . '</p>';
@@ -548,7 +563,9 @@ class Admin {
 	 * @param bool   $label_for Whether the label points at an input with the key's ID.
 	 */
 	public static function row_start( $key, $label, array $attrs = array(), $label_for = true ) {
-		echo '<div class="satcbar-row"' . self::attrs( $attrs ) . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attrs() escapes.
+		echo '<div class="satcbar-row"';
+		self::print_attrs( $attrs );
+		echo '>';
 		if ( $label_for ) {
 			echo '<label class="satcbar-row__label" for="' . esc_attr( 'satcbar-' . $key ) . '">' . esc_html( $label ) . '</label>';
 		} else {

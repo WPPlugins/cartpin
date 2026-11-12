@@ -445,6 +445,43 @@
 	}
 }
 
+/* Need a plugin like this? */
+
+.satcbar-hire {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px 24px;
+	padding-bottom: 20px;
+	border-color: #ddd6fe;
+	background: linear-gradient(135deg, #faf8ff, #f3efff);
+}
+
+.satcbar-hire__body .satcbar-card__text {
+	margin: 0;
+}
+
+.satcbar-hire .satcbar-hire__button {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	border-color: var(--satcbar-a-brand);
+	color: var(--satcbar-a-brand);
+	font-weight: 600;
+}
+
+.satcbar-hire .satcbar-hire__button:hover,
+.satcbar-hire .satcbar-hire__button:focus {
+	border-color: var(--satcbar-a-brand);
+	background: var(--satcbar-a-brand);
+	color: #fff;
+}
+
+.satcbar-hire__icon {
+	flex: none;
+}
+
 /* Save bar */
 
 .satcbar-savebar {

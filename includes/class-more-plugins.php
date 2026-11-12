@@ -23,6 +23,11 @@ final class More_Plugins {
 	const SELF = 'cartpin';
 
 	/**
+	 * Our "hire us" page. "from" only says which plugin the link is in; nothing else is sent.
+	 */
+	const HIRE_URL = 'https://www.etechbyabbas.com/hire?from=cartpin';
+
+	/**
 	 * Our free plugins on WordPress.org, newest first.
 	 *
 	 * @return array<string, array{name: string, what: string, line: string, settings: string}> Slug => details.
@@ -86,6 +91,26 @@ final class More_Plugins {
 					</li>
 				<?php endforeach; ?>
 			</ul>
+		</div>
+		<?php
+		self::hire_box();
+	}
+
+	/**
+	 * "Need a plugin like this?" box (Help and More plugins tabs only: our own settings page, a plain link).
+	 */
+	public static function hire_box() {
+		?>
+		<div class="satcbar-card satcbar-hire">
+			<div class="satcbar-hire__body">
+				<h2 class="satcbar-card__title"><?php esc_html_e( 'Need a plugin like this?', 'cartpin' ); ?></h2>
+				<p class="satcbar-card__text"><?php esc_html_e( 'We build custom WordPress and WooCommerce plugins.', 'cartpin' ); ?></p>
+			</div>
+			<a class="button satcbar-hire__button" href="<?php echo esc_url( self::HIRE_URL ); ?>" target="_blank" rel="noopener">
+				<?php esc_html_e( 'Get a free quote', 'cartpin' ); ?>
+				<span class="screen-reader-text"><?php esc_html_e( '(opens in a new tab)', 'cartpin' ); ?></span>
+				<svg class="satcbar-hire__icon" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" focusable="false"><path d="M11.5 3.5h5v5M16.5 3.5 9 11M14.5 11.5v4a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+			</a>
 		</div>
 		<?php
 	}
