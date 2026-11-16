@@ -3,7 +3,7 @@
  * Plugin Name:          CartPin – Sticky Add to Cart Bar for WooCommerce
  * Plugin URI:           https://wordpress.org/plugins/cartpin/
  * Description:          Keeps the WooCommerce Add to cart button on screen. A slim bar with the product, price and button slides in when shoppers scroll past the real button.
- * Version:              1.0.2
+ * Version:              1.0.3
  * Requires at least:    6.5
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
@@ -21,7 +21,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SATCBAR_VERSION', '1.0.2' );
+define( 'SATCBAR_VERSION', '1.0.3' );
 define( 'SATCBAR_FILE', __FILE__ );
 define( 'SATCBAR_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SATCBAR_URL', plugin_dir_url( __FILE__ ) );
