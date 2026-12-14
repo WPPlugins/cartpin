@@ -4,7 +4,7 @@ Tags: sticky add to cart, woocommerce, add to cart button, sticky bar, mobile
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -93,6 +93,9 @@ No. The plugin does not track visitors and does not connect to any outside servi
 5. Settings with live preview.
 
 == Changelog ==
+
+= 1.0.6 =
+* More plugins tab: CartFence, our fake order blocker for cash on delivery, is now on WordPress.org.
 
 = 1.0.5 =
 * More plugins tab: CartKnock, our back in stock alerts, is now on WordPress.org.
